@@ -1,0 +1,176 @@
+{
+  "@@locale": "fr",
+  "landingTagline": "Des souvenirs que vous pouvez toucher.",
+  "landingCta": "Créer mon livre",
+  "landingLogin": "J'ai déjà un compte",
+  "saveAccount": "Sauvegarder mon compte",
+  "errorGeneric": "Oups, ça n'a pas marché : {message}",
+  "@errorGeneric": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "createBookTitle": "Ton livre photo",
+  "createBookIntro": "Choisis tes photos, on s'occupe de la mise en page.",
+  "createBookNameLabel": "Titre du livre",
+  "createBookNameHint": "Été 2024 en Bretagne",
+  "createBookPickPhotos": "Choisir mes photos",
+  "createBookAddPhotos": "Ajouter des photos",
+  "createBookPhotoCount": "{count, plural, =0{Aucune photo} =1{1 photo} other{{count} photos}}",
+  "@createBookPhotoCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "createBookMinPhotos": "Ajoute au moins {min} photos pour remplir un livre.",
+  "@createBookMinPhotos": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "createBookTitleMissing": "Donne un titre à ton livre.",
+  "createBookSubmit": "Mettre en page",
+  "createBookUploading": "Envoi des photos {done}/{total}",
+  "@createBookUploading": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "createBookLayingOut": "Mise en page…",
+  "previewTitle": "Aperçu du livre",
+  "previewPageCount": "{count} pages · 20 × 20 cm · couverture rigide",
+  "@previewPageCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "previewPageOf": "Page {index} sur {count}",
+  "@previewPageOf": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "previewCover": "Couverture",
+  "previewLowRes": "{count, plural, =1{1 photo risque d'être floue à l'impression} other{{count} photos risquent d'être floues à l'impression}}",
+  "@previewLowRes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "previewBlankPages": "{count, plural, =1{1 page blanche sera ajoutée à la fin} other{{count} pages blanches seront ajoutées à la fin}} (minimum d'impression : 24 pages).",
+  "@previewBlankPages": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "previewTooLong": "Ton livre dépasse {max} pages. Retire quelques pages pour pouvoir l'imprimer.",
+  "@previewTooLong": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "previewEmpty": "Ajoute des photos pour voir ton livre.",
+  "previewOrder": "Commander mon livre · {price}",
+  "@previewOrder": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "previewExportPdf": "Exporter en PDF · {price}",
+  "@previewExportPdf": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "albumSeeBook": "Voir mon livre",
+  "checkoutTitle": "Commande",
+  "checkoutCopies": "Exemplaires",
+  "checkoutCopiesHint": "−10 % dès 2 exemplaires, −15 % dès 3. Un pour toi, un pour mamie.",
+  "checkoutDelivery": "Livraison",
+  "checkoutFranceOnly": "Livraison en France métropolitaine uniquement pour l'instant.",
+  "checkoutFirstName": "Prénom",
+  "checkoutLastName": "Nom",
+  "checkoutAddress1": "Adresse",
+  "checkoutAddress2": "Complément (facultatif)",
+  "checkoutPostcode": "Code postal",
+  "checkoutCity": "Ville",
+  "checkoutEmail": "E-mail (pour le suivi)",
+  "checkoutPhone": "Téléphone (pour le livreur)",
+  "checkoutRequired": "Obligatoire",
+  "checkoutInvalidPostcode": "Code postal de France métropolitaine attendu",
+  "checkoutInvalidEmail": "E-mail invalide",
+  "checkoutBookPrice": "{copies} × livre {pages} pages",
+  "@checkoutBookPrice": {
+    "placeholders": {
+      "copies": {
+        "type": "int"
+      },
+      "pages": {
+        "type": "int"
+      }
+    }
+  },
+  "checkoutCopiesDiscount": "Remise exemplaires (−{percent} %)",
+  "@checkoutCopiesDiscount": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "checkoutFirstOrderDiscount": "Remise premier livre",
+  "checkoutShippingIncluded": "Livraison incluse",
+  "checkoutTotal": "Total",
+  "checkoutPay": "Payer {price}",
+  "@checkoutPay": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "checkoutPreparing": "Préparation de ton livre…",
+  "checkoutPaid": "Commande validée ! Tu recevras un e-mail à chaque étape.",
+  "checkoutCanceled": "Paiement annulé.",
+  "checkoutLegal": "En payant, tu acceptes les conditions générales de vente. Livre personnalisé : pas de droit de rétractation (art. L221-28 du Code de la consommation).",
+  "ordersTitle": "Mes commandes",
+  "ordersEmpty": "Pas encore de commande. Ton premier livre t'attend.",
+  "orderStatusPendingPayment": "En attente de paiement",
+  "orderStatusPaid": "Payée, envoi à l'imprimeur",
+  "orderStatusInProduction": "En impression",
+  "orderStatusShipped": "Expédiée",
+  "orderStatusDelivered": "Livrée",
+  "orderStatusFailed": "Problème, on s'en occupe",
+  "orderStatusCanceled": "Annulée",
+  "orderTrack": "Suivre le colis",
+  "exportPreparing": "Création du PDF…",
+  "exportUnavailable": "Achat indisponible pour le moment."
+}

@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test('Flutter version should be 3.27.2', () async {
+  test('Flutter version should be 3.50.3', () async {
     // Run the flutter command to get the version
     final result = await Process.run(
       'flutter',
@@ -14,6 +14,6 @@ void main() {
     final json = jsonDecode(result.stdout);
     final version = json['frameworkVersion'];
 
-    expect(version, equals('3.27.2'));
+    expect(version, equals('3.50.3'));
   });
 }

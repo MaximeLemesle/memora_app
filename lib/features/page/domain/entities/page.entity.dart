@@ -13,6 +13,12 @@ class PageEntity {
   final Timestamp? endDate;
   final List<dynamic>? members;
 
+  /// Book layout of a 'mosaic' page (see PageTemplate ids).
+  final String? layout;
+
+  /// Photos of a 'mosaic' page, as BookPhoto json maps.
+  final List<dynamic>? photos;
+
   const PageEntity({
     required this.uid,
     required this.albumId,
@@ -25,5 +31,7 @@ class PageEntity {
     this.startDate,
     this.endDate,
     this.members,
+    this.layout,
+    this.photos,
   });
 }

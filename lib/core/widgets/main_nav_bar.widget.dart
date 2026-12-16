@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:memora_app/core/services/auth.service.dart';
 
@@ -31,6 +32,12 @@ class _MainNavBarState extends State<MainNavBar> {
             bottom: isOpen ? 85 : 0,
             child: ElevatedButton(
               onPressed: () async {
+                // Signing out an anonymous user would lose their books:
+                // offer to save the account instead.
+                if (FirebaseAuth.instance.currentUser?.isAnonymous ?? false) {
+                  Navigator.pushNamed(context, '/signup_page');
+                  return;
+                }
                 await AuthService().signout(context: context);
               },
               style: _primaryButtonStyle(context),
@@ -49,7 +56,7 @@ class _MainNavBarState extends State<MainNavBar> {
             right: isOpen ? 60 : 0,
             bottom: isOpen ? 60 : 0,
             child: ElevatedButton(
-              onPressed: () {},
+              onPressed: () => Navigator.pushNamed(context, '/orders_page'),
               style: _primaryButtonStyle(context),
               child: Icon(
                 Icons.bookmark_border_rounded,
@@ -66,7 +73,8 @@ class _MainNavBarState extends State<MainNavBar> {
             right: isOpen ? 85 : 0,
             bottom: 0,
             child: ElevatedButton(
-              onPressed: () {},
+              onPressed: () =>
+                  Navigator.pushNamed(context, '/create_book_page'),
               style: _primaryButtonStyle(context),
               child: Icon(
                 Icons.add,

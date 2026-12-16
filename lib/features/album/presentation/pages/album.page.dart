@@ -9,6 +9,7 @@ import 'package:memora_app/features/album/domain/entities/album.entity.dart';
 import 'package:memora_app/features/album/presentation/blocs/album.bloc.dart';
 import 'package:memora_app/features/album/presentation/widgets/pages_list.widget.dart';
 import 'package:memora_app/features/user/presentation/widgets/avatar.widget.dart';
+import 'package:memora_app/l10n/app_localizations.dart';
 
 class AlbumPage extends StatelessWidget {
   const AlbumPage({super.key});
@@ -20,6 +21,12 @@ class AlbumPage extends StatelessWidget {
       appBar: _buildAppBar(context, album),
       backgroundColor: Colors.transparent,
       extendBodyBehindAppBar: true,
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () => Navigator.pushNamed(context, '/book_preview_page',
+            arguments: album),
+        icon: const Icon(Icons.menu_book_rounded),
+        label: Text(AppLocalizations.of(context).albumSeeBook),
+      ),
       body: Stack(
         children: [
           /// BACKGROUND IMAGE

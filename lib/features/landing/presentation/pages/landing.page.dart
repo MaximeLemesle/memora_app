@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:memora_app/core/services/auth.service.dart';
 import 'package:memora_app/core/widgets/button.widget.dart';
+import 'package:memora_app/l10n/app_localizations.dart';
 
 class LandingPage extends StatelessWidget {
   const LandingPage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
       body: Container(
         width: double.infinity,
@@ -36,7 +39,7 @@ class LandingPage extends StatelessWidget {
                     height: 60,
                   ),
                   Text(
-                    'Des souvenirs que vous pouvez toucher.',
+                    l10n.landingTagline,
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                           color: Theme.of(context).colorScheme.surface,
@@ -50,17 +53,21 @@ class LandingPage extends StatelessWidget {
                 spacing: 32,
                 children: [
                   ButtonWidget(
-                    label: 'Créer un compte',
+                    label: l10n.landingCta,
                     variant: ButtonVariant.primary,
                     size: ButtonSize.big,
-                    onPressed: () {
-                      Navigator.pushNamed(context, '/signup_page');
+                    // v2: no account wall. An anonymous session starts the
+                    // book; the account is offered later to keep it.
+                    onPressed: () async {
+                      final ok = await AuthService().signInAnonymously();
+                      if (!ok || !context.mounted) return;
+                      Navigator.pushNamed(context, '/create_book_page');
                     },
                     fullWidth: true,
                   ),
                   Column(
                     children: [
-                      Text('Déjà membre ?',
+                      Text(l10n.landingLogin,
                           style: Theme.of(context)
                               .textTheme
                               .bodyLarge

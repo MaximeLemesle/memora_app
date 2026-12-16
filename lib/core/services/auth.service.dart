@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:memora_app/core/services/analytics.service.dart';
 import 'package:memora_app/features/user/data/data-sources/user.data_source.dart';
 import 'package:memora_app/features/user/data/repositories/user.repository_impl.dart';
 import 'package:memora_app/features/user/domain/entities/user.entity.dart';
@@ -20,18 +21,50 @@ class AuthService {
               dataSource: UserDataSource(firestore: FirebaseFirestore.instance),
             );
 
-  /// Sign Up a new user
+  /// Starts a session without an account, so a first book can be made
+  /// before any form. Reuses the current session if there is one.
+  Future<bool> signInAnonymously() async {
+    try {
+      if (_auth.currentUser != null) return true;
+      final credential = await _auth.signInAnonymously();
+      final user = credential.user;
+      if (user != null) {
+        await userRepository
+            .createUser(UserEntity(uid: user.uid, name: '', email: ''));
+      }
+      return true;
+    } on FirebaseAuthException catch (e) {
+      Fluttertoast.showToast(
+        msg: 'Connexion impossible : ${e.message}',
+        toastLength: Toast.LENGTH_LONG,
+        gravity: ToastGravity.SNACKBAR,
+        backgroundColor: Colors.red,
+        textColor: Colors.white,
+        fontSize: 14.0,
+      );
+      return false;
+    }
+  }
+
+  /// Sign Up a new user. An anonymous user keeps their uid, albums and
+  /// orders: the email credential is linked to the current account.
   Future<bool> signup({
     required String name,
     required String email,
     required String password,
   }) async {
     try {
-      UserCredential userCredential =
-          await _auth.createUserWithEmailAndPassword(
-        email: email,
-        password: password,
-      );
+      final current = _auth.currentUser;
+      final wasAnonymous = current != null && current.isAnonymous;
+      final UserCredential userCredential = current != null &&
+              current.isAnonymous
+          ? await current.linkWithCredential(
+              EmailAuthProvider.credential(email: email, password: password),
+            )
+          : await _auth.createUserWithEmailAndPassword(
+              email: email,
+              password: password,
+            );
 
       User? user = userCredential.user;
       if (user != null) {
@@ -39,6 +72,8 @@ class AuthService {
           UserEntity(uid: user.uid, name: name, email: user.email!),
         );
       }
+
+      if (wasAnonymous) await Analytics.accountSaved();
 
       await Future.delayed(const Duration(seconds: 1));
 

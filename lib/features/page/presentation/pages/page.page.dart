@@ -7,6 +7,7 @@ import 'package:memora_app/features/page/domain/entities/page.entity.dart';
 import 'package:memora_app/features/page/presentation/blocs/page.bloc.dart';
 import 'package:memora_app/features/page/presentation/widgets/page_editors/image_page_editor.widget.dart';
 import 'package:memora_app/features/page/presentation/widgets/page_editors/text_page_editor.widget.dart';
+import 'package:memora_app/features/page/presentation/widgets/page_types/mosaic_page.widget.dart';
 
 class PagePage extends StatefulWidget {
   const PagePage({super.key});
@@ -109,6 +110,9 @@ Widget _buildEditorPageType(PageEntity page) {
       return TextPageEditorWidget(page: page);
     case 'image':
       return ImagePageEditorWidget(page: page);
+    case 'mosaic':
+      // Laid out by the book engine; only deletion is offered for now.
+      return Center(child: MosaicPageWidget(page: page));
     default:
       return Center(child: Text("Type de page inconnu : ${page.type}"));
   }

@@ -13,6 +13,8 @@ class PageModel extends PageEntity {
     super.startDate,
     super.endDate,
     super.members,
+    super.layout,
+    super.photos,
   });
 
   factory PageModel.fromJson(Map<String, dynamic> json, String docId) {
@@ -28,6 +30,8 @@ class PageModel extends PageEntity {
       startDate: json['start_date'],
       endDate: json['end_date'],
       members: json['members'],
+      layout: json['layout'],
+      photos: json['photos'],
     );
   }
 
@@ -44,6 +48,8 @@ class PageModel extends PageEntity {
       'start_date': startDate,
       'end_date': endDate,
       'members': members,
+      if (layout != null) 'layout': layout,
+      if (photos != null) 'photos': photos,
     };
   }
 
@@ -60,6 +66,8 @@ class PageModel extends PageEntity {
       startDate: entity.startDate,
       endDate: entity.endDate,
       members: entity.members,
+      layout: entity.layout,
+      photos: entity.photos,
     );
   }
 
@@ -76,6 +84,8 @@ class PageModel extends PageEntity {
       startDate: startDate,
       endDate: endDate,
       members: members,
+      layout: layout,
+      photos: photos,
     );
   }
 }

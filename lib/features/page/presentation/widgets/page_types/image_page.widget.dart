@@ -39,17 +39,20 @@ class ImagePageWidget extends StatelessWidget {
               children: [
                 ClipRRect(
                   borderRadius: BorderRadius.circular(4),
-                  child: Image.network(
-                    image[0],
-                    fit: BoxFit.cover,
-                    height: 300,
-                    width: double.infinity,
+                  child: image.isEmpty
+                      ? const SizedBox(height: 300)
+                      : Image.network(
+                          image[0],
+                          fit: BoxFit.cover,
+                          height: 300,
+                          width: double.infinity,
+                        ),
+                ),
+                if (legend.isNotEmpty)
+                  Text(
+                    legend[0],
+                    style: Theme.of(context).textTheme.bodyMedium,
                   ),
-                ),
-                Text(
-                  legend[0],
-                  style: Theme.of(context).textTheme.bodyMedium,
-                ),
               ],
             ),
           ],

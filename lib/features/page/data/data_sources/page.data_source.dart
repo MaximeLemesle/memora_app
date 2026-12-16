@@ -62,10 +62,19 @@ class PageDataSource {
 
   Future<void> deletePage(PageModel page) async {
     try {
-      if (page.images != null) {
-        for (final imageUrl in page.images!) {
-          final ref = storage.refFromURL(imageUrl);
-          await ref.delete();
+      final urls = <String>[
+        ...?page.images?.whereType<String>(),
+        ...?page.photos
+            ?.whereType<Map>()
+            .map((photo) => photo['url'])
+            .whereType<String>(),
+      ];
+      for (final url in urls) {
+        try {
+          await storage.refFromURL(url).delete();
+        } on FirebaseException catch (e) {
+          // A photo already gone must not block the page deletion.
+          if (e.code != 'object-not-found') rethrow;
         }
       }
 
