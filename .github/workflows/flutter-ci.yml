@@ -1,49 +1,54 @@
-name: Flutter CI
+name: CI
+
+on:
+  push:
+    branches: [main, "claude/**", "mem-*"]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  flutter-analyze-and-test:
+  flutter:
     runs-on: ubuntu-latest
-
     steps:
-      #1 Get the code
-      - name: Checkout code
-        uses: actions/checkout@v3
+      - uses: actions/checkout@v4
 
-      #2 Install Flutter
-      - name: Setup Flutter
-        uses: subosito/flutter-action@v2
+      - uses: subosito/flutter-action@v2
         with:
-          flutter-version: "3.27.2"
+          flutter-version: "3.50.3"
+          channel: stable
+          cache: true
 
-      #3 Get the Flutter version
-      - name: Flutter version
-        run: flutter --version
-
-      #4 Clean the cache
-      - name: Cache Pub
-        uses: actions/cache@v3
-        with:
-          path: |
-            ~/.pub-cache
-            ~/.flutter
-          key: ${{ runner.os }}-flutter-${{ matrix.flutter-version }}
-
-      #5 Clean the project
-      - name: Clean Flutter project
-        run: flutter clean
-
-      #6 Get the dependencies
       - name: Get dependencies
         run: flutter pub get
 
-      #7 Generate mocks
-      - name: Generate mocks with build_runner
-        run: flutter pub run build_runner build --delete-conflicting-outputs
+      - name: Generate mocks
+        run: dart run build_runner build
 
-      #8 Analyze
-      - name: Flutter analyze
+      - name: Analyze
         run: flutter analyze --no-fatal-infos
 
-      #9 Run tests
-      - name: Flutter test
+      - name: Test
         run: flutter test --coverage
+
+  functions:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: functions
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: functions/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Build and test
+        run: npm test

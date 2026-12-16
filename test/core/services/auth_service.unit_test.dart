@@ -40,6 +40,28 @@ void main() {
       when(mockUser.uid).thenReturn(testUid);
       when(mockUser.email).thenReturn(testEmail);
       when(mockUser.displayName).thenReturn(testName);
+      // No session by default: a fresh signup.
+      when(mockAuth.currentUser).thenReturn(null);
+    });
+
+    test('links the email to an anonymous session instead of creating a new user', () async {
+      final anonymous = MockUser();
+      when(anonymous.isAnonymous).thenReturn(true);
+      when(anonymous.linkWithCredential(any)).thenAnswer((_) async => mockUserCredential);
+      when(mockAuth.currentUser).thenReturn(anonymous);
+
+      final isCreated = await authService.signup(
+        name: testName,
+        email: testEmail,
+        password: testPassword,
+      );
+
+      expect(isCreated, true);
+      verify(anonymous.linkWithCredential(any)).called(1);
+      verifyNever(mockAuth.createUserWithEmailAndPassword(
+        email: anyNamed('email'),
+        password: anyNamed('password'),
+      ));
     });
     test('successful and return true', () async {
       // Fake the creation of a new user with success
