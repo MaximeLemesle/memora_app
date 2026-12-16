@@ -1,0 +1,14 @@
+{
+  "_comment": "Shared by test/book/pricing_test.dart and functions/test/pricing.test.ts. The app shows the price, the server charges it: both must agree.",
+  "cases": [
+    { "pages": 24, "copies": 1, "firstOrder": false, "total": 4400 },
+    { "pages": 20, "copies": 1, "firstOrder": false, "total": 4400 },
+    { "pages": 26, "copies": 1, "firstOrder": false, "total": 4550 },
+    { "pages": 27, "copies": 1, "firstOrder": false, "total": 4700 },
+    { "pages": 40, "copies": 1, "firstOrder": false, "total": 5600 },
+    { "pages": 24, "copies": 2, "firstOrder": false, "total": 7920 },
+    { "pages": 24, "copies": 3, "firstOrder": false, "total": 11220 },
+    { "pages": 30, "copies": 4, "firstOrder": false, "total": 16490 },
+    { "pages": 24, "copies": 1, "firstOrder": true, "total": 4400 }
+  ]
+}

@@ -1,0 +1,24 @@
+rules_version = '2';
+
+// Review against the rules live in the Firebase console before the first
+// deploy: these replace them.
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Album photos: any signed-in user can upload images, up to 15 MB.
+    // Download URLs carry their own token, so reads need no rule.
+    match /albums/{albumId}/{allPaths=**} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null
+        && (request.resource == null
+          || (request.resource.size < 15 * 1024 * 1024 && request.resource.contentType.matches('image/.*')));
+    }
+
+    // Print files: each user writes only in their own order folders.
+    match /orders/{uid}/{orderId}/{file} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.resource.size < 200 * 1024 * 1024
+        && request.resource.contentType == 'application/pdf';
+    }
+  }
+}

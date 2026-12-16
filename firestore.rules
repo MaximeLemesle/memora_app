@@ -1,0 +1,39 @@
+rules_version = '2';
+
+// Review against the rules live in the Firebase console before the first
+// deploy: these replace them. Anonymous users count as signed in.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAlbumOwner(albumId) {
+      return get(/databases/$(database)/documents/albums/$(albumId)).data.owner_id == request.auth.uid;
+    }
+    function isAlbumMember(albumId) {
+      let album = get(/databases/$(database)/documents/albums/$(albumId)).data;
+      return album.owner_id == request.auth.uid || request.auth.uid in album.members;
+    }
+
+    match /users/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+    }
+
+    match /albums/{albumId} {
+      allow read: if signedIn() && (resource.data.owner_id == request.auth.uid
+        || request.auth.uid in resource.data.members);
+      allow create: if signedIn() && request.resource.data.owner_id == request.auth.uid;
+      allow update, delete: if signedIn() && resource.data.owner_id == request.auth.uid;
+    }
+
+    match /pages/{pageId} {
+      allow read: if signedIn() && isAlbumMember(resource.data.album_id);
+      allow create: if signedIn() && isAlbumOwner(request.resource.data.album_id);
+      allow update, delete: if signedIn() && isAlbumOwner(resource.data.album_id);
+    }
+
+    // Orders are written by Cloud Functions only (admin SDK bypasses rules).
+    match /orders/{orderId} {
+      allow read: if signedIn() && resource.data.uid == request.auth.uid;
+      allow write: if false;
+    }
+  }
+}
